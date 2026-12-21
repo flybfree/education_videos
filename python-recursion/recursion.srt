@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:29,040
+Recursion is a way to solve a problem by having a function call itself on a smaller version of that problem. The call repeats until it reaches a base case: a simple situation the function can answer without calling itself again. The recursive case is the part that makes another call, with a smaller input. Both parts matter: the base case stops the chain, and the recursive case moves us toward it. Let’s watch those ideas work in Python.
+
+2
+00:00:29,040 --> 00:00:58,183
+Here is countdown. If the number is zero, it prints Liftoff and stops. Otherwise, it prints the number, then calls countdown again with one less. Starting at three creates calls for three, two, one, and zero. Notice how every call makes progress toward the base case. When zero is reached, no new call is made. The earlier calls can finish, one by one. This is the essential shape of safe recursion: a stopping rule and a smaller next problem.
+
+3
+00:00:58,183 --> 00:01:29,624
+Now let’s use recursion to calculate a value. Four factorial means four times three times two times one. Our function says: if n is one or less, return one. Otherwise, return n times factorial of n minus one. Calling factorial of four pauses while factorial of three runs, which pauses for two, then one. At the base case, one is returned. The waiting calls then finish upward: two times one is two; three times two is six; four times six is twenty-four.
+
+4
+00:01:29,624 --> 00:01:59,841
+Read this function in two pieces. First, the base case handles n less than or equal to one and returns one. Second, the recursive case returns n multiplied by a smaller factorial call. That smaller call must finish before the multiplication can finish. Think of each function call as a sticky note left on a stack: it remembers what remains to do. When the smallest call returns, the stack unwinds and those saved multiplications are completed.
+
+5
+00:01:59,841 --> 00:02:31,457
+Before writing a recursive function, check three things. Is there a base case? Does every recursive call move closer to it? And after the smaller call returns, does this call finish the work? If the base case is missing, the function can keep calling itself until Python raises RecursionError. Recursion is useful when a problem naturally contains smaller versions of itself, such as exploring folders or navigating a tree. Start small, trace the calls, and watch the returns.

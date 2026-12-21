@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+media/
+video-output/concat.txt
+video-output/.*-raw.mp4
